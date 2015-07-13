@@ -184,4 +184,35 @@ test> db["test.egone"].find()
 { "_id" : ObjectId("558b64f70784c75bb51f5415"), "f" : function (){print('this is test')} }
 test> 
 ```
-这样就比较方便进行操作。
+这样就比较方便进行操作。  
+  
+  
+        
+## 9.explain()使用  
+使用explain函数可以查看执行命令的信息，如下：  
+```
+test> db["test.egone"].find().explain();
+{
+	"cursor" : "BasicCursor",
+	"isMultiKey" : false,
+	"n" : 8,
+	"nscannedObjects" : 8,
+	"nscanned" : 8,
+	"nscannedObjectsAllPlans" : 8,
+	"nscannedAllPlans" : 8,
+	"scanAndOrder" : false,
+	"indexOnly" : false,
+	"nYields" : 0,
+	"nChunkSkips" : 0,
+	"millis" : 0,
+	"server" : "WIN-01405271002:27017",
+	"filterSet" : false
+}
+test> 
+```
+用此命令可以查看执行的语句执行过程。  
+  
+  
+     
+## 10.右平衡索引  
+如果我们的索引是复合索引，比如：
